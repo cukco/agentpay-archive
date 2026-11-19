@@ -65,4 +65,7 @@ jobs:
         run: forge build
       - run: pnpm --filter @agentpay/e2e exec playwright install --with-deps chromium
       - name: Build + test AgentPay packages
-        run: pnpm turbo run test --filter='./packages/agentpay-*' --filter='./demo/*'
+        run: pnpm turbo run test --concurrency=2 --filter='./packages/agentpay-*' --filter='./demo/*' --filter='!@agentpay/verifier'
+      # Keep the real worker deadline tests away from parallel package tests.
+      - name: Test Verifier in isolation
+        run: pnpm --filter @agentpay/verifier test --no-file-parallelism
